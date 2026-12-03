@@ -1,0 +1,7 @@
+{
+  "name": "ut-migration-telegram-bot",
+  "version": "0.3.0",
+  "dependencies": {
+    "grammy": "^1.30.0"
+  }
+}
