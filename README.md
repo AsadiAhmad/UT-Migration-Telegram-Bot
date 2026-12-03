@@ -10,9 +10,10 @@ The Telegram Bot live at [My Telegram Bot](https://t.me/UTMigrationBot)
 
 | # | Section | Description |
 |:-----:|:--------|:------------|
+| 🌐 | [Live Bot](#-live-bot) | View the live telegram bot |
 | 📌 | [Project Type](#-project-type) | Project Type |
 | 🛠️ | [technologies](#-technologies) | Technologies |
-| 🌐 | [Live Bot](#-live-bot) | View the live telegram bot |
+| 🌐 | [Links](#-links) | related links |
 | 📋 | [License](#-license) | Project license |
 
 ## 📌 Project Type
@@ -37,6 +38,12 @@ It is suitable for:
 | Technology | Purpose |
 |---|---|
 | **JavaScript** | The core programming language used to write the bot's logic, handle commands, and process Telegram API requests. |
+
+## 🌐 Links
+
+- [Telegram Channel](https://t.me/UTMigrationChannel)
+- [Telegram Group](https://t.me/UTMigration)
+- [Telegram Bot](https://t.me/UTMigrationBot)
 
 ## 📋 License 
 
