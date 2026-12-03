@@ -1,19 +1,32 @@
 import { Bot, webhookCallback } from "grammy";
+// Import the function we just created
+import { checkChannelMembership } from "./Check/check.js";
 
 export default {
   async fetch(request, env) {
-    // Create a bot instance using the BOT_TOKEN in the environment variable
     const bot = new Bot(env.BOT_TOKEN);
 
-    // Respond to the /start command
-    bot.command("start", (ctx) => ctx.reply("Hello! The bot is running successfully."));
+    // Replace these with your actual channel details
+    const myChannel = "@YourChannelUsername"; // e.g., "@MyAwesomeChannel"
+    const myInviteLink = "https://t.me/YourChannelUsername";
 
-    // If it's a POST request (i.e., a message sent from Telegram), hand it over to the bot for processing
+    bot.command("start", async (ctx) => {
+      // 1. Call the function from check.js
+      const isMember = await checkChannelMembership(ctx, myChannel, myInviteLink);
+
+      // 2. If they are not a member, stop here. (The check.js file already sent the message)
+      if (!isMember) {
+        return; 
+      }
+
+      // 3. If they ARE a member, show the menu
+      await ctx.reply("Welcome back! Here is the menu...");
+    });
+
     if (request.method === "POST") {
       return webhookCallback(bot, "cloudflare-mod")(request);
     }
 
-    // For other requests (such as accessing in a browser), return a prompt
     return new Response("Bot is running!");
   },
 };
