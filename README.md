@@ -10,8 +10,23 @@ The Telegram Bot live at [My Telegram Bot](https://t.me/UTMigrationBot)
 
 | # | Section | Description |
 |:-----:|:--------|:------------|
+| 📌 | [Project Type](#-project-type) | Project Type |
+| 🛠️ | [technologies](#-technologies) | Technologies |
 | 🌐 | [Live Bot](#-live-bot) | View the live telegram bot |
 | 📋 | [License](#-license) | Project license |
+
+## 📌 Project Type
+
+**Back-End / Telegram Bot**
+
+This project is a serverless backend application designed to run entirely on the cloud without the need for a traditional, continuously running server (like a VPS). It operates on an event-driven architecture (Webhooks), meaning it only "wakes up" and executes code when a user interacts with the Telegram bot.
+
+It is suitable for:
+
+- Menu based Telegram bots
+- Force Join Gated Communities
+- Low traffic to Medium traffic projects
+- zero maintenance hosting
 
 ## 🛠️ Technologies
 
