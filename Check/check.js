@@ -1,20 +1,33 @@
 // Check/check.js
 export async function checkChannelMembership(ctx, channelUsername, inviteLink) {
-  const userId = ctx.from.id;
+  let member;
 
   try {
-    const member = await ctx.api.getChatMember(channelUsername, userId);
-    
-    if (member.status === "left" || member.status === "kicked") {
-      await ctx.reply(`Please join our channel first to use this bot:\n${inviteLink}`);
-      return false; 
-    }
-
-    return true;
-
+    member = await ctx.api.getChatMember(channelUsername, ctx.from.id);
   } catch (error) {
-    console.error("Error checking membership:", error);
-    await ctx.reply("There was an error checking your subscription. Please try again later.");
-    return false; 
+    // Log Telegram's description, not the full error or bot token.
+    console.error("Error checking membership:", {
+      channel: channelUsername,
+      errorCode: error?.error_code ?? null,
+      description: error?.description ?? "No Telegram API description available",
+    });
+
+    await ctx.reply(
+      "There was an error checking your subscription. Please try again later."
+    );
+    return false;
   }
+
+  const isMember =
+    member.status === "creator" ||
+    member.status === "administrator" ||
+    member.status === "member" ||
+    (member.status === "restricted" && member.is_member === true);
+
+  if (!isMember) {
+    await ctx.reply(`Please join our channel first to use this bot:\n${inviteLink}`);
+    return false;
+  }
+
+  return true;
 }
