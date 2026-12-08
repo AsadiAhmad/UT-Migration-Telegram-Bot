@@ -5,3 +5,8 @@ compatibility_date = "2026-12-03"
 [observability.logs]
 enabled = true
 invocation_logs = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "positions-db"
+database_id = "2553405f-2773-47c5-ab62-9d38a45d4974"
