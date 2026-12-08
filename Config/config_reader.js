@@ -48,6 +48,6 @@ export async function getConfig() {
   return {
     channelUsername: configData.channelUsername,
     inviteLink: configData.channelInviteLink,
-    welcomeMessage: configData.botWelcomeMessage,
+    welcomeMessage: configData.WelcomeMessage,
   };
 }

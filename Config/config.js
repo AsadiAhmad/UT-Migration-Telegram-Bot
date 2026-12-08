@@ -7,5 +7,5 @@ export const configData = {
   channelInviteLink: "https://t.me/UTMigrationChannel",
   
   // You can add more settings here later!
-  botWelcomeMessage: "Welcome back! Here is the menu..."
+  WelcomeMessage: "Welcome back! Here is the menu..."
 };
