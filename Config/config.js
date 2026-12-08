@@ -1,10 +1,9 @@
 // Config/config.js
 export const configData = {
   channels: [
-    "https://t.me/UTMigrationChannel",
-    "https://t.me/UTMigrationPosition",
+    { link: "https://t.me/UTMigrationChannel", name: "Migration Channel" },
+    { link: "https://t.me/UTMigrationPosition", name: "Migration Position" },
   ],
 
   welcomeMessage: "Welcome back! Here is the menu...",
 };
-

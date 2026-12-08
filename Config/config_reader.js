@@ -1,6 +1,6 @@
 import { configData } from "./config.js";
 
-function readChannel(link) {
+function readChannel({ link, name }) {
   const inviteLink = link.trim();
   const match = /^https:\/\/t\.me\/([A-Za-z0-9_]+)\/?$/.exec(inviteLink);
 
@@ -8,7 +8,11 @@ function readChannel(link) {
     throw new Error(`Invalid public channel link: ${inviteLink}`);
   }
 
-  return { chatId: `@${match[1]}`, inviteLink };
+  if (typeof name !== "string" || !name.trim()) {
+    throw new Error(`Missing button name for channel: ${inviteLink}`);
+  }
+
+  return { chatId: `@${match[1]}`, inviteLink, name };
 }
 
 export function getConfig() {

@@ -1,8 +1,8 @@
 // Menu/menu.js
 export function buildJoinMenu(channels) {
   return {
-    inline_keyboard: channels.map(({ chatId, inviteLink }) => [
-      { text: `Join ${chatId}`, url: inviteLink },
+    inline_keyboard: channels.map(({ name, inviteLink }) => [
+      { text: name, url: inviteLink },
     ]),
   };
 }
