@@ -1,7 +1,7 @@
 import { Bot, webhookCallback } from "grammy";
-import { isMember } from "./Check/check.js";
+import { checkChannelMembership } from "./Check/check.js";
 import { getConfig } from "./Config/config_reader.js";
-import { buildJoinMenu } from "./Menu/menu.js";
+import { buildJoinMenu, buildActionMenu } from "./Menu/menu.js";
 
 export default {
   async fetch(request, env) {
@@ -12,25 +12,30 @@ export default {
     const config = getConfig();
     const bot = new Bot(env.BOT_TOKEN);
 
-    const joinMenu = buildJoinMenu(config.channels);
-
     bot.command("start", async (ctx) => {
-      const unjoined = [];
+      const unjoinedChannels = [];
+
       for (const channel of config.channels) {
-        if (!(await isMember(ctx, channel.chatId))) {
-          unjoined.push(channel);
-        }
+        const result = await checkChannelMembership(ctx, channel.chatId);
+        if (result === null) return;   // API error already reported
+        if (!result) unjoinedChannels.push(channel);
       }
 
-      if (unjoined.length > 0) {
+      if (unjoinedChannels.length > 0) {
         await ctx.reply(
           "Please join the following channel(s), then send /start again.",
-          { reply_markup: buildJoinMenu(unjoined) }
+          { reply_markup: buildJoinMenu(unjoinedChannels) }
         );
         return;
       }
 
-      await ctx.reply(config.welcomeMessage);
+      // All channels joined — show action menu based on role
+      const isAdmin =
+        Boolean(env.ADMIN_ID) && ctx.from.id.toString() === env.ADMIN_ID;
+
+      await ctx.reply(config.welcomeMessage, {
+        reply_markup: buildActionMenu(isAdmin),
+      });
     });
 
     return webhookCallback(bot, "cloudflare-mod")(request);
