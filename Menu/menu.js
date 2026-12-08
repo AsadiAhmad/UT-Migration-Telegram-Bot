@@ -7,14 +7,16 @@ export function buildJoinMenu(channels) {
   };
 }
 
-/**
- * Post-join action keyboard.
- * Admins get both buttons in one row; regular users get only Read Positions.
- */
 export function buildActionMenu(isAdmin) {
-  const row = [{ text: "Read Positions", callback_data: "read_positions" }];
-  if (isAdmin) {
-    row.push({ text: "Write Positions", callback_data: "write_positions" });
+  const readButton = { text: "📖 Read Positions", callback_data: "read_positions" };
+
+  if (!isAdmin) {
+    return { inline_keyboard: [[readButton]] };
   }
-  return { inline_keyboard: [row] };
+
+  return {
+    inline_keyboard: [
+      [readButton, { text: "✏️ Write Positions", callback_data: "write_positions" }],
+    ],
+  };
 }
