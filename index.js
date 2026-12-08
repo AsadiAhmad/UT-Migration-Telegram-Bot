@@ -8,17 +8,19 @@ export default {
       return new Response("Bot is running!");
     }
 
-    const config = await getConfig();
+    const config = getConfig();
     const bot = new Bot(env.BOT_TOKEN);
 
     bot.command("start", async (ctx) => {
-      const isMember = await checkChannelMembership(
-        ctx,
-        config.channelUsername,
-        config.inviteLink
-      );
+      for (const channel of config.channels) {
+        const isMember = await checkChannelMembership(
+          ctx,
+          channel.chatId,
+          channel.inviteLink
+        );
 
-      if (!isMember) return;
+        if (!isMember) return;
+      }
 
       await ctx.reply(config.welcomeMessage);
     });

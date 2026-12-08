@@ -1,28 +1,26 @@
-// Config/config_reader.js
-// read the configs from the config.js
+import { configData } from "./config.js";
 
-export async function getConfig() {
-  const { configData } = await import("./config.js");
+function readChannel(link) {
+  const inviteLink = link.trim();
+  const match = /^https:\/\/t\.me\/([A-Za-z0-9_]+)\/?$/.exec(inviteLink);
 
-  const requiredFields = [
-    "channelUsername",
-    "channelInviteLink",
-    "welcomeMessage",
-  ];
-
-  for (const field of requiredFields) {
-    const value = configData?.[field];
-
-    if (typeof value !== "string" || value.trim() === "") {
-      throw new Error(
-        `[Config Error] Missing or empty field in Config/config.js: ${field}`
-      );
-    }
+  if (!match) {
+    throw new Error(`Invalid public channel link: ${inviteLink}`);
   }
 
-  return {
-    channelUsername: configData.channelUsername,
-    inviteLink: configData.channelInviteLink,
-    welcomeMessage: configData.welcomeMessage,
-  };
+  return { chatId: `@${match[1]}`, inviteLink };
+}
+
+export function getConfig() {
+  const { channels, welcomeMessage } = configData;
+
+  if (!Array.isArray(channels) || channels.length === 0) {
+    throw new Error("Add at least one channel to Config/config.js.");
+  }
+
+  if (typeof welcomeMessage !== "string" || !welcomeMessage.trim()) {
+    throw new Error("Add a welcomeMessage to Config/config.js.");
+  }
+
+  return { channels: channels.map(readChannel), welcomeMessage };
 }

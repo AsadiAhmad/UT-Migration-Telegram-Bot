@@ -1,6 +1,10 @@
 // Config/config.js
 export const configData = {
-  channelUsername: "@UTMigrationChannel",
-  channelInviteLink: "https://t.me/UTMigrationChannel",
+  channels: [
+    "https://t.me/UTMigrationChannel",
+    "https://t.me/UTMigrationPosition",
+  ],
+
   welcomeMessage: "Welcome back! Here is the menu...",
 };
+
