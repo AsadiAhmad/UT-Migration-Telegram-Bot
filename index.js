@@ -11,12 +11,18 @@ export default {
     const config = getConfig();
     const bot = new Bot(env.BOT_TOKEN);
 
+    const joinMenu = {
+      inline_keyboard: config.channels.map(({ chatId, inviteLink }) => [
+        { text: `Join ${chatId}`, url: inviteLink },
+      ]),
+    };
+
     bot.command("start", async (ctx) => {
       for (const channel of config.channels) {
         const isMember = await checkChannelMembership(
           ctx,
           channel.chatId,
-          channel.inviteLink
+          joinMenu
         );
 
         if (!isMember) return;

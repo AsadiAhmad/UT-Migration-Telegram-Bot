@@ -1,5 +1,5 @@
 // Check/check.js
-export async function checkChannelMembership(ctx, channelUsername, inviteLink) {
+export async function checkChannelMembership(ctx, channelUsername, joinMenu) {
   let member;
 
   try {
@@ -25,7 +25,10 @@ export async function checkChannelMembership(ctx, channelUsername, inviteLink) {
     (member.status === "restricted" && member.is_member === true);
 
   if (!isMember) {
-    await ctx.reply(`Please join our channel first to use this bot:\n${inviteLink}`);
+    await ctx.reply(
+      "Please join both channels, then send /start again.",
+      { reply_markup: joinMenu }
+    );
     return false;
   }
 
