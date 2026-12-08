@@ -1,5 +1,5 @@
 import { Bot, webhookCallback } from "grammy";
-import { isMember } from "./check.js";
+import { isMember } from "./Check/check.js";
 import { getConfig } from "./Config/config_reader.js";
 import { buildJoinMenu } from "./Menu/menu.js";
 
