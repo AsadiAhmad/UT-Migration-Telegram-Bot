@@ -31,7 +31,9 @@ export default {
 
       // All channels joined — show action menu based on role
       const isAdmin =
-        Boolean(env.ADMIN_ID) && ctx.from.id.toString() === env.ADMIN_ID;
+        Boolean(env.ADMIN_ID) &&
+        ctx.from.username && 
+        ctx.from.username.toLowerCase() === env.ADMIN_ID.toLowerCase().replace('@', '');
 
       await ctx.reply(config.welcomeMessage, {
         reply_markup: buildActionMenu(isAdmin),
