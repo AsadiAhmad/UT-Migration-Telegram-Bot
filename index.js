@@ -1,5 +1,6 @@
 import { Bot, webhookCallback } from "grammy";
 import { checkChannelMembership } from "./Check/check.js";
+import { isAdmin } from "./Check/check_admin.js";
 import { getConfig } from "./Config/config_reader.js";
 import { buildJoinMenu, buildActionMenu } from "./Menu/menu.js";
 
@@ -17,7 +18,7 @@ export default {
 
       for (const channel of config.channels) {
         const result = await checkChannelMembership(ctx, channel.chatId);
-        if (result === null) return;   // API error already reported
+        if (result === null) return; // API error already reported
         if (!result) unjoinedChannels.push(channel);
       }
 
@@ -29,14 +30,8 @@ export default {
         return;
       }
 
-      // All channels joined — show action menu based on role
-      const isAdmin =
-        Boolean(env.ADMIN_ID) &&
-        ctx.from.username && 
-        ctx.from.username.toLowerCase() === env.ADMIN_ID.toLowerCase().replace('@', '');
-
       await ctx.reply(config.welcomeMessage, {
-        reply_markup: buildActionMenu(isAdmin),
+        reply_markup: buildActionMenu(isAdmin(ctx, env)),
       });
     });
 
